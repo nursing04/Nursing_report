@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>گزارش‌یار پرستاری — ترم ۳</title>
+<style>
+@font-face {
+  font-family: Vazirmatn;
+  src: local("Vazirmatn"), local("Tahoma"), local("Arial");
+  font-display: swap;
+}
+:root {
+  --bg: #eef4f5;
+  --card: #ffffff;
+  --ink: #122a30;
+  --mute: #5a757c;
+  --line: #c5d8dc;
+  --acc: #0a7a84;
+  --acc-soft: #e0f2f3;
+  --ok: #1a7f4b;
+  --warn: #b45309;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(10, 50, 60, 0.07);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --bg: #0c181c; --card: #142428; --ink: #e4f1f3; --mute: #8fadb4;
+    --line: #2a4148; --acc: #3db8c2; --acc-soft: #1a3338;
+    --ok: #34d399; --warn: #fbbf24; --shadow: 0 6px 28px rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme=dark] {
+  --bg: #0c181c; --card: #142428; --ink: #e4f1f3; --mute: #8fadb4;
+  --line: #2a4148; --acc: #3db8c2; --acc-soft: #1a3338;
+  --ok: #34d399; --warn: #fbbf24; --shadow: 0 6px 28px rgba(0,0,0,0.4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.85 Vazirmatn, Tahoma, Arial, sans-serif;
+}
+main { max-width: 720px; margin: auto; padding: 18px 16px 50px; }
+
+.hero {
+  background: linear-gradient(135deg, #0a7a84 0%, #0d5c63 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -10%;
+  width: 180px;
+  height: 180px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0;
+}
+.hero p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  opacity: 0.92;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+.theme-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.15);
+  color: #fff; cursor: pointer; font-size: 18px;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.theme-btn:hover { background: rgba(255,255,255,0.25); }
+
+.tip {
+  background: var(--acc-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0 0 16px;
+  line-height: 1.7;
+}
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 10px 0;
+  padding: 0 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+details:hover { border-color: var(--acc); }
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 13px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "▸";
+  font-size: 12px;
+  color: var(--acc);
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+.icon { font-size: 1.15em; line-height: 1; }
+small.guide {
+  display: block;
+  font-size: 12.8px;
+  color: var(--mute);
+  margin: -2px 0 14px;
+  line-height: 1.75;
+  background: var(--acc-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+}
+small.guide strong { color: var(--acc); }
+p.l {
+  margin: 12px 0 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.c { display: inline-block; margin: 3px 2px; }
+.c input { position: absolute; opacity: 0; width: 0; height: 0; }
+.c span {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.12s;
+  background: var(--card);
+}
+.c input:checked + span {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+  font-weight: 500;
+}
+input.t, textarea, button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  width: 100%;
+  margin: 4px 0;
+}
+textarea { resize: vertical; min-height: 76px; }
+button {
+  background: var(--acc);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+button:hover { opacity: 0.93; }
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+.btn-row button { flex: 1; min-width: 130px; padding: 11px 12px; }
+.btn-sec {
+  background: transparent !important;
+  color: var(--acc) !important;
+  border: 1.5px solid var(--acc) !important;
+}
+.btn-danger {
+  background: transparent !important;
+  color: var(--warn) !important;
+  border: 1.5px solid var(--warn) !important;
+}
+
+#paper {
+  background: var(--card);
+  border: 2px solid var(--acc);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  margin: 18px 0;
+  box-shadow: var(--shadow);
+  line-height: 1.95;
+}
+#paper h2 {
+  font-size: 1.3rem;
+  text-align: center;
+  margin: 0 0 8px;
+  color: var(--acc);
+  letter-spacing: -0.3px;
+}
+#paper .meta {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--mute);
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+#paper .intro {
+  background: var(--acc-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0 16px;
+  font-size: 14.8px;
+  line-height: 1.9;
+  border-right: 4px solid var(--acc);
+  text-align: justify;
+}
+#paper h3 {
+  font-size: 0.98rem;
+  color: var(--acc);
+  border-bottom: 1px solid var(--line);
+  margin: 18px 0 8px;
+  padding-bottom: 3px;
+}
+#paper p {
+  margin: 4px 0;
+  font-size: 14.5px;
+  text-align: justify;
+}
+#paper .io-result {
+  background: var(--acc-soft);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 14.5px;
+}
+#paper .io-result strong { color: var(--acc); }
+#paper .sig {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-weight: 500;
+}
+#msg {
+  min-height: 1.4em;
+  font-size: 13.5px;
+  color: var(--mute);
+  margin: 8px 0 0;
+}
+#msg.ok { color: var(--ok); }
+#msg.warn { color: var(--warn); }
+
+.io-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0;
+}
+.io-box {
+  background: var(--acc-soft);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+.io-box label { font-size: 12.5px; color: var(--mute); display: block; }
+.io-box input { text-align: center; font-weight: 600; }
+
+@media print {
+  main > :not(#paper) { display: none !important; }
+  body, #paper {
+    background: #fff !important;
+    color: #000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #paper { padding: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="hero-top">
+      <h1>گزارش‌یار پرستاری</h1>
+      <button type="button" class="theme-btn" id="theme" title="تغییر تم">◐</button>
+    </div>
+    <p>فرم هوشمند گزارش روزانه پرستاری — مناسب ترم ۳ و کارآموزی · سیستماتیک، آموزشی و آماده تحویل</p>
+  </div>
+
+  <div class="tip">
+    <strong>قانون طلایی:</strong> فقط مواردی را انتخاب یا بنویس که خودت دیده‌ای، پرسیده‌ای یا انجام داده‌ای.
+    برای برداشتن انتخاب دوباره روی همان گزینه بزن.
+    <strong>نام و نام خانوادگی بیمار را کامل بنویس</strong> تا مشخص باشد گزارش مربوط به چه کسی است.
+    راهنماهای هر بخش برای کسی نوشته شده که تازه شروع کرده — بخوان و بعد پر کن.
+    <br><strong>ذخیره خودکار:</strong> تمام اطلاعات شما در مرورگر ذخیره می‌شود و حتی بعد از بستن صفحه باقی می‌ماند. فقط با دکمه «پاک کردن» پاک می‌شود.
+  </div>
+
+  <form id="f" onsubmit="return false"></form>
+
+  <div class="btn-row">
+    <button type="button" id="make">ساخت گزارش</button>
+    <button type="button" id="copy" class="btn-sec">کپی متن</button>
+    <button type="button" id="clr" class="btn-danger">پاک کردن</button>
+  </div>
+
+  <div id="paper" contenteditable="true" hidden></div>
+  <p id="msg" role="status"></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ========== داده‌های بخش‌ها ========== */
+  const S = [
+    /* 0 */
+    ["مشخصات بیمار", "👤",
+      "نام کامل بیمار را دقیقاً بنویس (از دستبند یا پرونده). سن، تشخیص فعلی، تاریخ و ساعت گزارش و شماره تخت را پر کن تا گزارش قابل شناسایی باشد.",
+      [["نام و نام خانوادگی","t"],["سن","t"],["تشخیص فعلی","t"],["تاریخ و ساعت گزارش","t"],["شماره تخت","t"]]],
+
+    /* 1 */
+    ["تحویل گرفتن", "🤝",
+      "<strong>چه کار کنی:</strong> بالای سر بیمار برو. وضعیت کلی، هوشیاری، رنگ پوست، اتصالات (اکسیژن، سرم، سوند، درن) را یک نگاه سریع بکن. اگر بیمار خارج از تخت بود حتماً ذکر کن. از پرستار قبلی بپرس: «چیزی هست که باید بدونم؟»",
+      [["وضعیت تحویل","r","بیمار در تخت و با حال عمومی خوب تحویل گرفته شد|بیمار در تخت و با شکایت تحویل گرفته شد|بیمار خارج از تخت تحویل گرفته شد"]]],
+
+    /* 2 */
+    ["هوشیاری و ارتباط", "🧠",
+      "<strong>چه ببینی و بپرسی:</strong> اولین چیزی که بالای سر بیمار می‌بینی سطح هوشیاری است. بپرس: «اسمت چیه؟ اینجا کجاست؟ امروز چندمه؟» (آگاهی به شخص، مکان، زمان). در بخش‌های ویژه یا بیماران با کاهش هوشیاری از GCS استفاده کن.<br>• چشم (E): خودبه‌خود ۴، با صدا ۳، با درد ۲، ندارد ۱<br>• کلام (V): آگاه ۵، گیج ۴، کلمات نامربوط ۳، اصوات ۲، ندارد ۱<br>• حرکت (M): اجرای دستور ۶، لوکالیزه ۵، عقب کشیدن ۴، فلکسیون ۳، اکستانسیون ۲، ندارد ۱<br>نمره نرمال: ۱۵ از ۱۵. نمره کمتر از ۸ معمولاً نیاز به بررسی فوری دارد. درد را با مقیاس ۰–۱۰ بپرس و محل آن را بنویس.",
+      [["هوشیاری","r","بیمار کاملاً هوشیار است|بیمار خواب‌آلود است|بیمار گیج است|بیمار به محرک پاسخ محدود می‌دهد"],
+       ["آگاهی","c","به زمان آگاه است|به مکان آگاه است|به شخص آگاه است|به زمان آگاه نیست|به مکان آگاه نیست|به شخص آگاه نیست"],
+       ["ارتباط","c","ارتباط کلامی و چشمی برقرار است|به سؤالات به‌خوبی پاسخ می‌دهد|همکاری مناسبی دارد|همکاری محدودی دارد"],
+       ["درد","r","شکایتی از درد ندارد|درد خفیف دارد|درد متوسط دارد|درد شدید دارد"],
+       ["محل درد و نمره از ۱۰","t"]], "g"],
+
+    /* 3 */
+    ["تنفس و اکسیژن", "🫁",
+      "<strong>چه ببینی:</strong> الگوی تنفس (منظم/نامنظم)، تعداد تنفس، استفاده از عضلات کمکی، رنگ لب و ناخن، سرفه و ترشحات.<br><strong>دستگاه‌های اکسیژن رایج:</strong><br>• <strong>نازال کانولا (لوله بینی):</strong> دو شاخک نرم داخل بینی. جریان معمول ۱–۶ لیتر در دقیقه ≈ FiO₂ حدود ۲۴–۴۴٪. بالای ۴ لیتر معمولاً نیاز به رطوبت دارد. پوست گوش و بینی را از فشار چک کن.<br>• <strong>ماسک ساده:</strong> روی بینی و دهان. حداقل ۵–۶ لیتر تا CO₂ بازدمی خارج شود. FiO₂ تقریبی ۳۵–۶۰٪.<br>• <strong>ماسک غیر بازدمی (Non-rebreather):</strong> کیسه مخزن دارد. جریان ۱۰–۱۵ لیتر. کیسه باید همیشه متورم بماند. برای هیپوکسی شدید.<br>• <strong>ماسک ونچوری (Venturi):</strong> آداپتور رنگی ثابت. FiO₂ دقیق (۲۴٪، ۲۸٪، ۳۵٪ …). مناسب بیماران COPD که نباید بیش از حد اکسیژن بگیرند.<br><strong>چه بنویسی:</strong> نوع دستگاه + لیتر جریان + SpO₂ + هرگونه دیسترس تنفسی.",
+      [["تنفس","r","تنفس خودبه‌خودی بدون اکسیژن است|تنفس خودبه‌خودی با اکسیژن است|بیمار تحت ونتیلاتور است"],
+       ["وضعیت","c","تنفس منظم است|دیسترس تنفسی ندارد|شکایتی از تنگی نفس ندارد|تنگی نفس دارد|سرفه دارد|ترشحات ریوی دارد"],
+       ["اکسیژن / ونتیلاتور (وسیله، لیتر، مد)","t"]]],
+
+    /* 4 */
+    ["علائم حیاتی", "💓",
+      "<strong>نرمال بزرگسال:</strong> نبض ۶۰–۱۰۰، تنفس ۱۲–۲۰، دما ۳۶٫۵–۳۷٫۵ درجه، SpO₂ ۹۵–۱۰۰٪ (در COPD گاهی هدف ۸۸–۹۲٪).<br>فشار خون را با کاف مناسب بگیر. اگر مانیتور قلبی دارد ریتم و هر آریتمی را بنویس. تغییرات ناگهانی را فوری گزارش کن.",
+      [["فشار خون","t"],["نبض","t"],["تعداد تنفس","t"],["دما","t"],["اشباع اکسیژن (SpO₂)","t"],["مانیتورینگ قلبی (در صورت وجود)","t"]]],
+
+    /* 5 */
+    ["ویزیت پزشک", "🩺",
+      "ساعت ویزیت و نام پزشک را بنویس. دستورات جدید (دارو، آزمایش، تصویربرداری، ترخیص) را دقیق ثبت کن. اگر دستوری اجرا نشده دلیلش را ذکر کن.",
+      [["ویزیت","c","بیمار توسط پزشک ویزیت شد|دستور جدید ثبت و اجرا شد|دستور جدیدی ندارد|در انتظار نتیجهٔ بررسی‌ها است|دستور ترخیص داده شد"],
+       ["نام پزشک، ساعت و برنامه / دستورات مهم","t"]]],
+
+    /* 6 */
+    ["سرم‌تراپی و همودینامیک", "💧",
+      "نوع سرم (نرمال سالین، رینگر، دکستروز …)، حجم باقی‌مانده و سرعت انفوزیون (میلی‌لیتر در ساعت یا قطره) را دقیق بنویس. محل آنژیوکت را از نظر قرمزی، تورم و درد چک کن. اگر بیمار ادم دارد محل و درجه آن را ذکر کن.",
+      [["سرم","r","سرم متصل نیست|سرم طبق دستور در حال انفوزیون است"],
+       ["نوع، حجم و سرعت سرم","t"]]],
+
+    /* 7 */
+    ["دارودرمانی", "💊",
+      "هر دارو را در یک خط بنویس: نام + دوز + راه تجویز + ساعت. از روی کاردکس یا دستور پزشک بنویس. اگر دارویی نداده‌ای دلیلش را ذکر کن (مثلاً فشار پایین، تهوع). عوارض احتمالی را زیر نظر بگیر.",
+      [["داروها","a"],
+       ["اجرا","c","داروها طبق کاردکس و دستور پزشک اجرا شد"]]],
+
+    /* 8 */
+    ["آنژیوکت، درن و اتصالات", "🔌",
+      "<strong>رنگ آنژیوکت:</strong> زرد ۲۴G، آبی ۲۲G، صورتی ۲۰G، سبز ۱۸G، خاکستری ۱۶G.<br>محل و تاریخ تعویض را بنویس. محل را از نظر قرمزی، تورم، درد و ترشح بررسی کن.<br>درن / لوله قفسه سینه / NG: میزان و رنگ ترشحات را ثبت کن. پانسمان محل جراحی را خشک یا مرطوب بودن و تاریخ تعویض ذکر کن.",
+      [["آنژیوکت","r","آنژیوکت ندارد|آنژیوکت زرد ۲۴G دارد|آنژیوکت آبی ۲۲G دارد|آنژیوکت صورتی ۲۰G دارد|آنژیوکت سبز ۱۸G دارد|آنژیوکت خاکستری ۱۶G دارد"],
+       ["محل و تاریخ تعویض آنژیوکت","t"],
+       ["وضعیت محل","c","محل آنژیوکت قرمزی، تورم و ترشح ندارد|محل آنژیوکت درد و قرمزی دارد|محل آنژیوکت متورم است"],
+       ["درن / لوله / اتصال دیگر + وضعیت","t"],
+       ["محل جراحی / پانسمان (خشک، مرطوب، تعویض شده)","t"]]],
+
+    /* 9 */
+    ["رژیم غذایی و گوارش", "🍽️",
+      "بپرس: «امروز چی خوردی؟ تهوع یا استفراغ داشتی؟» آخرین اجابت مزاج را بپرس. اگر لوله NG دارد قبل از تغذیه موقعیت و باقیمانده معده را چک کن. میزان تحمل رژیم را ثبت کن.",
+      [["رژیم","r","رژیم معمولی دارد|رژیم سبک و کم‌چرب دارد|رژیم مایعات دارد|بیمار NPO است|تغذیه از لولهٔ NG است"],
+       ["تحمل","c","رژیم را تحمل می‌کند|تهوع دارد|استفراغ دارد|بی‌اشتهایی دارد|تهوع و استفراغ ندارد"],
+       ["توضیح بیشتر / آخرین اجابت مزاج","t"]]],
+
+    /* 10 */
+    ["ادراری", "🚽",
+      "سوند فولی: شماره و تاریخ تعویض را بنویس. خروجی ادرار در بیماران کلیوی، جراحی و critically ill بسیار مهم است (حداقل حدود ۰٫۵ میلی‌لیتر به ازای هر کیلوگرم وزن در ساعت). رنگ، وضوح و هرگونه سوزش یا تکرر را ثبت کن.",
+      [["دفع","r","ادرار خودبه‌خودی دارد|سوند فولی دارد|از پوشک استفاده می‌کند"],
+       ["وضعیت","c","شکایتی از سوزش و تکرر ندارد|سوزش ادرار دارد|تکرر ادرار دارد|رنگ ادرار طبیعی است|ادرار پررنگ است"],
+       ["برون‌ده / شماره و تاریخ سوند","t"]]],
+
+    /* 11 */
+    ["تعادل مایعات (Intake / Output)", "⚖️",
+      "<strong>محاسبه تعادل مایعات:</strong> مجموع ورودی − مجموع خروجی = تعادل.<br>• <strong>ورودی (Intake):</strong> مایعات خوراکی، سرم، داروهای وریدی، تغذیه لوله‌ای، فلاش.<br>• <strong>خروجی (Output):</strong> ادرار، استفراغ، درن، مدفوع مایع، ترشحات.<br>یخ خردشده نصف حجم حساب می‌شود. تعادل مثبت = احتباس مایع، تعادل منفی = از دست دادن مایع. تغییرات وزن روزانه هم شاخص خوبی است (۱ کیلوگرم ≈ ۱ لیتر).<br>اعداد را فقط به <strong>میلی‌لیتر</strong> وارد کن (مثلاً ۱۵۰۰). گزارش خودکار تعادل را محاسبه می‌کند.",
+      [["جمع ورودی (Intake) میلی‌لیتر","t"],
+       ["جمع خروجی (Output) میلی‌لیتر","t"],
+       ["توضیح (مثلاً سرم + خوراکی / ادرار + درن)","t"]]],
+
+    /* 12 */
+    ["وضعیت پوستی و زخم", "🩹",
+      "پشت، ساکروم، پاشنه‌ها، آرنج‌ها و محل عمل را بازرسی کن. پوست سالم باید گرم، خشک و بدون قرمزی باشد. اگر زخم بستر دارد محل، اندازه و درجه را بنویس. تغییر پوزیشن هر ۲ ساعت (یا طبق پروتکل بخش) را ذکر کن.",
+      [["پوست","c","پوست سالم است|زخم بستر ندارد|زخم بستر دارد|خارش دارد|زردی دارد|پانسمان تمیز و خشک است|پانسمان مرطوب است"],
+       ["محل و اندازهٔ زخم / درجه","t"],
+       ["تغییر پوزیشن (هر چند ساعت)","t"]]],
+
+    /* 13 */
+    ["وضعیت فعالیت", "🚶",
+      "سطح فعالیت روی خطر سقوط و زخم بستر تأثیر مستقیم دارد. آیا بیمار مستقل راه می‌رود؟ نیاز به کمک یک نفر یا دو نفر دارد؟ استراحت مطلق (CBR) یا نسبی (RBR) است؟ وسیله کمکی (عصا، واکر) را ذکر کن.",
+      [["فعالیت","r","بیمار تحرک کامل دارد و مستقل است|بیمار برای جابه‌جایی به کمک نیاز دارد|بیمار استراحت نسبی (RBR) است|بیمار استراحت مطلق (CBR) است"]]],
+
+    /* 14 */
+    ["مقیاس‌های خطر (مورس و برادن)", "📊",
+      "<strong>مقیاس مورس (سقوط):</strong> همه ردیف‌ها را انتخاب کن. نمره ۰–۲۴ خطر کم، ۲۵–۴۴ خطر متوسط، ≥۴۵ خطر بالا.<br><strong>مقیاس برادن (زخم بستر):</strong> نمره پایین‌تر = خطر بالاتر. ≤۹ خطر بسیار بالا، ۱۰–۱۲ خطر بالا، ۱۳–۱۴ خطر متوسط، ۱۵–۱۸ خطر خفیف، ۱۹–۲۳ بدون خطر قابل توجه.<br>نتیجه را در گزارش و کاردکس ثبت کن و اقدامات پیشگیرانه را انجام بده.",
+      [], "mb"],
+
+    /* 15 */
+    ["اقدامات، آزمایش‌ها و انتقال‌ها", "📋",
+      "هر اقدام (آزمایش خون، گرافی، سونوگرافی، انتقال به بخش دیگر، مشاوره) را با ساعت دقیق و نام همکار بنویس. نتایج مهم را ذکر کن.",
+      [["اقدامات","a"]]],
+
+    /* 16 */
+    ["تشخیص پرستاری", "📝",
+      "فقط تشخیصی را انتخاب کن که برای این بیمار واقعی و مستند است. تشخیص پرستاری باید بر اساس داده‌های عینی و ذهنی باشد که خودت جمع کرده‌ای.",
+      [["تشخیص","c","درد حاد مرتبط با بیماری یا عمل جراحی|تهوع مرتبط با بیماری یا درمان|خطر اختلال تغذیه مرتبط با تهوع و بی‌اشتهایی|خطر عفونت مرتبط با راه‌های تهاجمی|خطر سقوط|خطر آسیب پوستی مرتبط با بی‌حرکتی|اضطراب مرتبط با بیماری|آمادگی برای ترخیص"]]],
+
+    /* 17 */
+    ["آموزش به بیمار / همراه", "📚",
+      "فقط آموزشی را انتخاب کن که واقعاً داده‌ای. آموزش باید قابل فهم، کوتاه و مرتبط با وضعیت فعلی بیمار باشد. درک بیمار/همراه را چک کن.",
+      [["آموزش","c","رژیم غذایی مناسب|مصرف منظم داروها|علائم هشدار و زمان اطلاع فوری|مراقبت از محل آنژیوکت|پیشگیری از سقوط|تغییر وضعیت و مراقبت پوست|پیگیری نتایج بررسی‌ها"],
+       ["توضیح بیشتر آموزش","t"]]]
+  ];
+
+  const SC = {
+    g: ["GCS", [
+      "چشم|4 خودبه‌خود|3 با صدا|2 با درد|1 ندارد",
+      "کلام|5 آگاه|4 گیج|3 کلمات نامربوط|2 اصوات|1 ندارد",
+      "حرکت|6 اجرای دستور|5 لوکالیزه|4 عقب کشیدن|3 فلکسیون|2 اکستانسیون|1 ندارد"
+    ]],
+    m: ["مورس (سقوط)", [
+      "سابقه سقوط|0 ندارد|25 دارد",
+      "تشخیص ثانویه|0 ندارد|15 دارد",
+      "وسیله کمکی|0 ندارد یا کمک پرستار|15 عصا یا واکر|30 گرفتن وسایل",
+      "IV یا هپارین‌لاک|0 ندارد|20 دارد",
+      "راه رفتن|0 طبیعی|10 ضعیف|20 مختل",
+      "ذهنی|0 آگاه به توان خود|15 فراموشی محدودیت"
+    ]],
+    b: ["برادن (زخم بستر)", [
+      "درک حسی|1 کاملاً محدود|2 خیلی محدود|3 کمی محدود|4 طبیعی",
+      "رطوبت|1 دائم مرطوب|2 اغلب|3 گاهی|4 به‌ندرت",
+      "فعالیت|1 در تخت|2 صندلی|3 گاهی راه می‌رود|4 مکرر",
+      "تحرک|1 بی‌حرکت|2 خیلی محدود|3 کمی محدود|4 کامل",
+      "تغذیه|1 خیلی ضعیف|2 ناکافی|3 کافی|4 عالی",
+      "اصطکاک|1 مشکل دارد|2 احتمالی|3 بدون مشکل"
+    ]]
+  };
+
+  const f = document.getElementById("f");
+  const $ = function (s) { return document.querySelector(s); };
+
+  function chip(n, v, t, one) {
+    return '<label class="c"><input type="checkbox" name="' + n + '" value="' + v + '"' +
+      (one ? ' data-one' : '') + '><span>' + t + '</span></label>';
+  }
+
+  S.forEach(function (sec, i) {
+    var title = sec[0], icon = sec[1], guide = sec[2], fields = sec[3], key = sec[4];
+    var h = "<summary><span class=\"icon\">" + icon + "</span> " + (i ? i + ". " : "") + title + "</summary>";
+    h += '<small class="guide">' + guide + "</small>";
+
+    fields.forEach(function (field, j) {
+      var label = field[0], type = field[1], opts = field[2];
+      var n = "s" + i + "_" + j;
+      h += '<p class="l">' + label + "</p>";
+      if (type === "t") {
+        h += '<input class="t" name="' + n + '" aria-label="' + label + '">';
+      } else if (type === "a") {
+        h += '<textarea rows="3" name="' + n + '" aria-label="' + label + '" placeholder="هر مورد را در یک خط بنویس…"></textarea>';
+      } else {
+        opts.split("|").forEach(function (v) {
+          h += chip(n, v, v, type === "r");
+        });
+      }
+    });
+
+    if (key) {
+      key.split("").forEach(function (c) {
+        SC[c][1].forEach(function (row, j) {
+          var parts = row.split("|");
+          var lab = parts[0];
+          h += '<p class="l">' + SC[c][0] + ": " + lab + "</p>";
+          parts.slice(1).forEach(function (v) {
+            h += chip(c + j, v.split(" ")[0], v, 1);
+          });
+        });
+      });
+    }
+
+    if (i) {
+      h += '<input class="t" name="x' + i + '" placeholder="توضیح دیگر (اختیاری)" aria-label="توضیح ' + title + '">';
+    }
+
+    var det = document.createElement("details");
+    if (i < 2) det.open = true;
+    det.innerHTML = h;
+    f.appendChild(det);
+  });
+
+  var signP = document.createElement("p");
+  signP.className = "l";
+  signP.style.marginTop = "16px";
+  signP.textContent = "نام و سمت گزارش‌نویس";
+  f.appendChild(signP);
+  var signInput = document.createElement("input");
+  signInput.className = "t";
+  signInput.name = "sign";
+  signInput.placeholder = "نام و سمت (مثلاً: سارا محمدی — دانشجوی ترم ۳)";
+  signInput.setAttribute("aria-label", "امضا");
+  f.appendChild(signInput);
+
+  /* پیش‌نمایش زنده تعادل مایعات */
+  (function () {
+    var ioBox = document.createElement("div");
+    ioBox.className = "io-live";
+    ioBox.style.cssText = "margin:8px 0 4px;padding:10px 12px;background:var(--acc-soft);border-radius:10px;font-size:13.5px;color:var(--mute);display:none;";
+    ioBox.id = "io-live";
+    var s11 = f.querySelector('[name="s11_0"]');
+    if (s11) {
+      var parent = s11.closest("details");
+      if (parent) {
+        parent.appendChild(ioBox);
+        function getVal(n) {
+          var el = f.querySelector('[name="' + n + '"]');
+          return el ? el.value.trim().replace(/,/g, "") : "";
+        }
+        function updateIO() {
+          var inn = parseFloat(getVal("s11_0"));
+          var outt = parseFloat(getVal("s11_1"));
+          if (isNaN(inn) && isNaN(outt)) { ioBox.style.display = "none"; return; }
+          inn = isNaN(inn) ? 0 : inn;
+          outt = isNaN(outt) ? 0 : outt;
+          var bal = Math.round((inn - outt) * 100) / 100;
+          var txt = bal > 0 ? "تعادل مثبت (+" + bal + " ml) — احتباس" :
+                    bal < 0 ? "تعادل منفی (" + bal + " ml) — از دست دادن" : "تعادل صفر";
+          ioBox.innerHTML = "پیش‌نمایش: ورودی <strong>" + inn + "</strong> − خروجی <strong>" + outt + "</strong> = <strong style='color:var(--acc)'>" + txt + "</strong>";
+          ioBox.style.display = "block";
+        }
+        f.addEventListener("input", function (e) {
+          if (e.target.name === "s11_0" || e.target.name === "s11_1") updateIO();
+        });
+        setTimeout(updateIO, 150);
+      }
+    }
+  })();
+
+  // localStorage
+  var KEY = "nr9-term3";
+  function els() { return Array.prototype.slice.call(f.elements); }
+  function put() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(els().map(function (e) {
+        return e.type === "checkbox" ? e.checked : e.value;
+      })));
+    } catch (e) {}
+  }
+  try {
+    var d = JSON.parse(localStorage.getItem(KEY));
+    if (d) {
+      els().forEach(function (e, i) {
+        if (e.type === "checkbox") e.checked = d[i] === true;
+        else e.value = d[i] || "";
+      });
+    }
+  } catch (e) {}
+
+  f.addEventListener("change", function (e) {
+    var x = e.target;
+    if (x.checked && x.getAttribute("data-one") !== null) {
+      f.querySelectorAll('[name="' + x.name + '"]').forEach(function (o) {
+        o.checked = o === x;
+      });
+    }
+    put();
+  });
+  f.addEventListener("input", put);
+
+  function val(n) {
+    return Array.prototype.slice.call(f.querySelectorAll('[name="' + n + '"]'))
+      .filter(function (e) { return e.type !== "checkbox" || e.checked; })
+      .map(function (e) { return e.value.trim(); })
+      .filter(Boolean);
+  }
+
+  function score(c) {
+    var v = SC[c][1].map(function (_, j) { return val(c + j)[0]; });
+    if (v.some(function (x) { return x === undefined; })) return "";
+    var s = v.reduce(function (a, b) { return a + (+b); }, 0);
+    if (c === "g") return "GCS: " + s + " از ۱۵ (E" + v[0] + " V" + v[1] + " M" + v[2] + ")";
+    if (c === "m") {
+      var level = s >= 45 ? "خطر بالا" : s >= 25 ? "خطر متوسط" : "خطر کم";
+      return "مقیاس سقوط مورس: " + s + " — " + level;
+    }
+    var bl = s <= 9 ? "خطر بسیار بالا" : s <= 12 ? "خطر بالا" : s <= 14 ? "خطر متوسط" : s <= 18 ? "خطر خفیف" : "بدون خطر قابل توجه";
+    return "مقیاس برادن: " + s + " — " + bl;
+  }
+
+  var P = $("#paper");
+
+  function add(tag, t, cls) {
+    var e = document.createElement(tag);
+    e.textContent = t;
+    if (cls) e.className = cls;
+    P.appendChild(e);
+  }
+
+  $("#make").onclick = function () {
+    try {
+      P.textContent = "";
+      var miss = [];
+
+      add("h2", "گزارش پرستاری روزانه");
+
+      var name = val("s0_0")[0] || "……";
+      var age  = val("s0_1")[0] || "……";
+      var dx   = val("s0_2")[0] || "……";
+      var date = val("s0_3")[0] || "……";
+      var bed  = val("s0_4")[0] || "……";
+
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      meta.appendChild(document.createTextNode("نام بیمار: " + name + "  |  سن: " + age));
+      meta.appendChild(document.createElement("br"));
+      meta.appendChild(document.createTextNode("تشخیص: " + dx));
+      meta.appendChild(document.createElement("br"));
+      meta.appendChild(document.createTextNode("تاریخ و ساعت: " + date + "  |  تخت: " + bed));
+      P.appendChild(meta);
+
+      /* جملهٔ شروع طبیعی شبیه مثال کاربر */
+      var handover = val("s1_0")[0] || "";
+      var introText = "بیمار " + name;
+      if (age && age !== "……") introText += " " + age + " ساله";
+      if (dx && dx !== "……") introText += "، با تشخیص " + dx;
+      if (handover) {
+        if (handover.indexOf("خارج از تخت") !== -1) introText += "، خارج از تخت تحویل گرفته شد";
+        else if (handover.indexOf("شکایت") !== -1) introText += "، در تخت و با شکایت تحویل گرفته شد";
+        else introText += "، در تخت و با حال عمومی خوب تحویل گرفته شد";
+      } else {
+        introText += " تحویل گرفته شد";
+      }
+      introText += ".";
+      var intro = document.createElement("p");
+      intro.className = "intro";
+      intro.textContent = introText;
+      P.appendChild(intro);
+
+      S.forEach(function (sec, i) {
+        if (!i) return;
+        var title = sec[0], fields = sec[3], key = sec[4];
+
+        /* بخش تحویل را در جملهٔ شروع آوردیم، دیگر تکرار نکن */
+        if (i === 1) return;
+
+        add("h3", i + ". " + title);
+        var n = 0;
+        function out(s) { n++; add("p", s); }
+        function outHtml(html) {
+          n++;
+          var e = document.createElement("div");
+          e.className = "io-result";
+          e.innerHTML = html;
+          P.appendChild(e);
+        }
+
+        /* بخش علائم حیاتی */
+        if (i === 4) {
+          fields.forEach(function (field, j) {
+            var v = val("s" + i + "_" + j)[0];
+            out(field[0] + ": " + (v || "……"));
+          });
+        }
+        /* بخش‌های لیستی (دارو، اقدامات، آموزش) */
+        else if (i === 7 || i === 15 || i === 17) {
+          fields.forEach(function (field, j) {
+            var y = field[1];
+            var v = val("s" + i + "_" + j);
+            if (y === "a") {
+              v.forEach(function (a) {
+                a.split("\n").filter(Boolean).forEach(function (b) {
+                  out((i === 17 ? "• آموزش داده شد: " : "• ") + b);
+                });
+              });
+            } else if (y === "c") {
+              v.forEach(function (a) { out("• " + a); });
+            } else if (y === "t") {
+              v.forEach(function (a) { out(a); });
+            }
+          });
+        }
+        /* تشخیص پرستاری */
+        else if (i === 16) {
+          var v = val("s16_0");
+          if (v.length) v.forEach(function (a) { out("• " + a); });
+          else out("……");
+        }
+        /* تعادل مایعات — محاسبهٔ صحیح */
+        else if (i === 11) {
+          var intakeStr = (val("s11_0")[0] || "").replace(/,/g, "").trim();
+          var outputStr = (val("s11_1")[0] || "").replace(/,/g, "").trim();
+          var intake = parseFloat(intakeStr);
+          var output = parseFloat(outputStr);
+          var note = val("s11_2")[0] || "";
+          if (!isNaN(intake) || !isNaN(output)) {
+            intake = isNaN(intake) ? 0 : intake;
+            output = isNaN(output) ? 0 : output;
+            var bal = Math.round((intake - output) * 100) / 100;
+            var balText, balColor;
+            if (bal > 0) {
+              balText = "تعادل مثبت (+" + bal + " میلی‌لیتر) — احتباس مایع";
+            } else if (bal < 0) {
+              balText = "تعادل منفی (" + bal + " میلی‌لیتر) — از دست دادن مایع";
+            } else {
+              balText = "تعادل صفر";
+            }
+            outHtml(
+              "<strong>جمع ورودی (Intake):</strong> " + intake + " میلی‌لیتر<br>" +
+              "<strong>جمع خروجی (Output):</strong> " + output + " میلی‌لیتر<br>" +
+              "<strong>تعادل مایعات:</strong> " + balText +
+              (note ? "<br>" + note : "")
+            );
+          } else {
+            out("……");
+          }
+        }
+        /* بقیه بخش‌ها */
+        else {
+          var parts = [];
+          fields.forEach(function (field, j) {
+            var y = field[1];
+            var v = val("s" + i + "_" + j);
+            if (y === "t") v.forEach(function (a) { parts.push(a); });
+            else parts = parts.concat(v);
+          });
+          if (parts.length) {
+            var text = parts.join(". ");
+            if (text.slice(-1) !== ".") text += ".";
+            out(text);
+          }
+        }
+
+        if (key) {
+          key.split("").forEach(function (c) {
+            var s = score(c);
+            if (s) out(s);
+          });
+        }
+
+        val("x" + i).forEach(function (a) { out(a); });
+
+        if (!n) {
+          out("……");
+          miss.push(title);
+        }
+      });
+
+      add("p", "نام، سمت و امضا: " + (val("sign")[0] || "……"), "sig");
+      P.hidden = false;
+      P.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      var m = $("#msg");
+      if (miss.length) {
+        m.textContent = "بخش‌های خالی: " + miss.join("، ");
+        m.className = "warn";
+      } else {
+        m.textContent = "گزارش کامل و مرتب شد. یک‌بار بازخوانی کن و در صورت نیاز ویرایش کن. (داده‌ها خودکار ذخیره می‌شوند)";
+        m.className = "ok";
+      }
+    } catch (err) {
+      $("#msg").textContent = "خطا در ساخت گزارش: " + (err.message || err);
+      $("#msg").className = "warn";
+    }
+  };
+
+  function getText() {
+    return Array.prototype.slice.call(P.children)
+      .map(function (e) {
+        if (e.classList.contains("meta")) return e.innerText + "\n";
+        if (e.classList.contains("intro")) return "\n" + e.innerText + "\n";
+        if (e.classList.contains("io-result")) return e.innerText;
+        if (e.tagName === "H3") return "\n" + e.innerText;
+        return e.innerText;
+      })
+      .join("\n")
+      .trim();
+  }
+
+  $("#copy").onclick = function () {
+    if (P.hidden) {
+      $("#make").click();
+      return;
+    }
+    var t = getText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () {
+        $("#msg").textContent = "متن کپی شد";
+        $("#msg").className = "ok";
+      }).catch(function () {
+        fallbackCopy(t);
+      });
+    } else {
+      fallbackCopy(t);
+    }
+  };
+
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = t;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      $("#msg").textContent = "متن کپی شد";
+      $("#msg").className = "ok";
+    } catch (e) {
+      window.getSelection().selectAllChildren(P);
+      $("#msg").textContent = "متن انتخاب شد؛ دستی کپی کن";
+      $("#msg").className = "warn";
+    }
+  }
+
+  var armed = false;
+  $("#clr").onclick = function (e) {
+    if (!armed) {
+      armed = true;
+      e.target.textContent = "مطمئنی؟ دوباره بزن";
+      return;
+    }
+    armed = false;
+    e.target.textContent = "پاک کردن";
+    f.reset();
+    P.textContent = "";
+    P.hidden = true;
+    put();
+    $("#msg").textContent = "";
+    $("#msg").className = "";
+  };
+
+  // theme
+  var themeBtn = $("#theme");
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "☀" : "◐";
+    try { localStorage.setItem("nr-theme", t); } catch (e) {}
+  }
+  try {
+    var saved = localStorage.getItem("nr-theme");
+    if (saved) applyTheme(saved);
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+  } catch (e) {}
+  themeBtn.onclick = function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+  };
+})();
+</script>
+</body>
+</html>
